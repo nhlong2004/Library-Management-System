@@ -1,0 +1,15 @@
+
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8
+    container_name: library_mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: LibraryManagement
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./database:/docker-entrypoint-initdb.d
